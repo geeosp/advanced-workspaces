@@ -884,12 +884,15 @@ trap - EXIT HUP INT TERM
       var delta = event.angleDelta.y || event.angleDelta.x
       if (delta === 0) return
       event.accepted = true
-      if (wheelPause.running) return
-      wheelPause.restart()
+      if (wheelPause.interval > 0) {
+        if (wheelPause.running) return
+        wheelPause.restart()
+      }
       root.stepWorkspace(delta < 0 ? 1 : -1)
     }
   }
-  Timer { id: wheelPause; interval: 60 }
+  // Events this long after a step are ignored; 0 lets every event step.
+  Timer { id: wheelPause; interval: 0 }
 
   Item {
     id: strip

@@ -8,7 +8,7 @@ them.
 > **geovane fork** of [ehlxr/advanced-workspaces](https://github.com/ehlxr/advanced-workspaces).
 > One change, marked `geovane:` in `Workspaces.qml`: the mouse wheel over the
 > pills steps to the next (down) or previous (up) workspace on this bar, stopping
-> at the first and last, one step per wheel event with a 60 ms pause. The
+> at the first and last, one step per wheel event with no pause between them. The
 > author's repo is the `upstream` remote; merge it to take their updates.
 
 ## Highlights
