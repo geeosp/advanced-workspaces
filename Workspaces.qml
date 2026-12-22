@@ -863,6 +863,34 @@ trap - EXIT HUP INT TERM
     }
   }
 
+  // geovane: the wheel over the pills steps to the next workspace on this bar
+  // (down or right) or the previous one (up or left), stopping at the ends
+  // rather than wrapping around. One step per wheel event, and events for
+  // 60 ms after a step are ignored, so one spin doesn't skip past several.
+  // Matches Super + Ctrl + wheel in geeosp/omarchy.
+  function stepWorkspace(direction) {
+    var ids = root.visibleIds
+    var at = ids.indexOf(root.activeId)
+    var next = at < 0
+      ? (direction > 0 ? ids.find(function(id) { return id > root.activeId }) : ids.slice().reverse().find(function(id) { return id < root.activeId }))
+      : ids[at + direction]
+    if (next !== undefined) root.focusWorkspace(next)
+  }
+
+  WheelHandler {
+    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+    target: null
+    onWheel: function(event) {
+      var delta = event.angleDelta.y || event.angleDelta.x
+      if (delta === 0) return
+      event.accepted = true
+      if (wheelPause.running) return
+      wheelPause.restart()
+      root.stepWorkspace(delta < 0 ? 1 : -1)
+    }
+  }
+  Timer { id: wheelPause; interval: 60 }
+
   Item {
     id: strip
     anchors.left: parent.left
